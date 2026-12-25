@@ -1,4 +1,4 @@
-package com.abdulrahim.wallet;
+package com.abdulrahim.wallet.wallet;
 
 import java.math.BigDecimal;
 import java.util.UUID;

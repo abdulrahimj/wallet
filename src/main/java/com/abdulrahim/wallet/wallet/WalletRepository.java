@@ -1,4 +1,4 @@
-package com.abdulrahim.wallet;
+package com.abdulrahim.wallet.wallet;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;

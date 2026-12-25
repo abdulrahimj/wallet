@@ -1,4 +1,4 @@
-package com.abdulrahim.wallet;
+package com.abdulrahim.wallet.wallet;
 
 import java.util.UUID;
 

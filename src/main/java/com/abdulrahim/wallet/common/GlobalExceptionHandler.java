@@ -1,4 +1,4 @@
-package com.abdulrahim.wallet;
+package com.abdulrahim.wallet.common;
 
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;

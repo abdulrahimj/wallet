@@ -1,4 +1,4 @@
-package com.abdulrahim.wallet;
+package com.abdulrahim.wallet.wallet;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
