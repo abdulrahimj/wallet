@@ -2,6 +2,9 @@ package com.abdulrahim.wallet.wallet;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/wallets")
@@ -17,5 +20,11 @@ public class WalletController {
     @ResponseStatus(HttpStatus.CREATED)
     public Wallet create(@RequestBody CreateWalletRequest request) {
         return walletRepository.create(request.ownerId());
+    }
+
+    @GetMapping("/{id}")
+    public Wallet view(@PathVariable UUID id) {
+        return walletRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 }

@@ -3,6 +3,7 @@ package com.abdulrahim.wallet.wallet;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -19,5 +20,12 @@ public class WalletRepository {
                 .param("ownerId", ownerId)
                 .query(Wallet.class)
                 .single();
+    }
+
+    public Optional<Wallet> findById(UUID id) {
+        return jdbcClient.sql("SELECT id, owner_id, balance FROM wallet WHERE id = :id")
+                .param("id", id)
+                .query(Wallet.class)
+                .optional();
     }
 }
