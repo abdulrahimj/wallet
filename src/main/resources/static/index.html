@@ -15,6 +15,15 @@
 
     <p id="result"></p>
 
+    <h1>View a wallet</h1>
+
+    <form id="view-form">
+        <label for="wallet-id">Wallet ID</label>
+        <input id="wallet-id" type="text" required>
+        <button type="submit">View</button>
+    </form>
+
+    <p id="view-result"></p>
 
     <script>
         const form = document.getElementById("create-form");
@@ -36,6 +45,25 @@
                 result.textContent = "Wallet created. Wallet ID: " + data.id;
             } else {
                 result.textContent = data.detail;
+            }
+        });
+
+        const viewForm = document.getElementById("view-form");
+        const walletInput = document.getElementById("wallet-id");
+        const viewResult = document.getElementById("view-result");
+
+        viewForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const response = await fetch("/api/wallets/" + encodeURIComponent(walletInput.value));
+
+            if (response.ok) {
+                const data = await response.json();
+                viewResult.textContent = "Balance: " + data.balance;
+            } else if (response.status === 404) {
+                viewResult.textContent = "Wallet not found";
+            } else {
+                viewResult.textContent = "Could not load the wallet. Check the ID.";
             }
         });
     </script>
