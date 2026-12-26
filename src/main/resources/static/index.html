@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wallet</title>
+</head>
+<body>
+    <h1>Create a wallet</h1>
+
+    <form id="create-form">
+        <label for="owner-id">Owner ID</label>
+        <input id="owner-id" type="text" required>
+        <button type="submit">Create</button>
+    </form>
+
+    <p id="result"></p>
+
+
+    <script>
+        const form = document.getElementById("create-form");
+        const ownerInput = document.getElementById("owner-id");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const response = await fetch("/api/wallets", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ ownerId: ownerInput.value })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                result.textContent = "Wallet created. Wallet ID: " + data.id;
+            } else {
+                result.textContent = data.detail;
+            }
+        });
+    </script>
+</body>
+</html>
