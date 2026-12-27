@@ -1,5 +1,6 @@
 package com.abdulrahim.wallet.wallet;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -18,11 +19,7 @@ public class WalletController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Wallet create(@RequestBody CreateWalletRequest request) {
-
-        if (request.ownerId() == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Owner ID is required");
-        }
+    public Wallet create(@Valid @RequestBody CreateWalletRequest request) {
         return walletRepository.create(request.ownerId());
     }
 
