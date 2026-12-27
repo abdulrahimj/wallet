@@ -1,4 +1,4 @@
-package com.abdulrahim.wallet.wallet;
+package com.abdulrahim.wallet.wallet.dto;
 
 import jakarta.validation.constraints.NotNull;
 

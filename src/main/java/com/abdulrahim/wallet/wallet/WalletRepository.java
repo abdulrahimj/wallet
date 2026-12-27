@@ -1,5 +1,6 @@
 package com.abdulrahim.wallet.wallet;
 
+import com.abdulrahim.wallet.wallet.domain.Wallet;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 

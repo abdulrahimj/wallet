@@ -1,5 +1,9 @@
-package com.abdulrahim.wallet.wallet;
+package com.abdulrahim.wallet.wallet.controller;
 
+import com.abdulrahim.wallet.wallet.domain.Wallet;
+import com.abdulrahim.wallet.wallet.WalletRepository;
+import com.abdulrahim.wallet.wallet.dto.CreateWalletRequest;
+import com.abdulrahim.wallet.wallet.dto.WalletResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -19,13 +23,14 @@ public class WalletController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Wallet create(@Valid @RequestBody CreateWalletRequest request) {
-        return walletRepository.create(request.ownerId());
+    public WalletResponse create(@Valid @RequestBody CreateWalletRequest request) {
+        return WalletResponse.from(walletRepository.create(request.ownerId()));
     }
 
     @GetMapping("/{id}")
-    public Wallet view(@PathVariable UUID id) {
+    public WalletResponse view(@PathVariable UUID id) {
         return walletRepository.findById(id)
+                .map(WalletResponse::from)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 }
