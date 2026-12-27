@@ -19,6 +19,10 @@ public class WalletController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Wallet create(@RequestBody CreateWalletRequest request) {
+
+        if (request.ownerId() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Owner ID is required");
+        }
         return walletRepository.create(request.ownerId());
     }
 
