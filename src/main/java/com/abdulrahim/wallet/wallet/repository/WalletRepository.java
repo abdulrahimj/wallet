@@ -1,9 +1,10 @@
-package com.abdulrahim.wallet.wallet;
+package com.abdulrahim.wallet.wallet.repository;
 
 import com.abdulrahim.wallet.wallet.domain.Wallet;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -28,5 +29,15 @@ public class WalletRepository {
                 .param("id", id)
                 .query(Wallet.class)
                 .optional();
+    }
+
+    public List<Wallet> findPage(int page, int size) {
+        long offset = (long) page * size;
+
+        return jdbcClient.sql("SELECT id, owner_id, balance FROM wallet ORDER BY id LIMIT :size OFFSET :offset")
+                .param("size", size)
+                .param("offset", offset)
+                .query(Wallet.class)
+                .list();
     }
 }
