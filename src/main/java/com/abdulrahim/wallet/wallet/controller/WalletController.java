@@ -1,5 +1,6 @@
 package com.abdulrahim.wallet.wallet.controller;
 
+import com.abdulrahim.wallet.wallet.dto.PageResponse;
 import com.abdulrahim.wallet.wallet.repository.WalletRepository;
 import com.abdulrahim.wallet.wallet.dto.CreateWalletRequest;
 import com.abdulrahim.wallet.wallet.dto.WalletResponse;
@@ -36,7 +37,7 @@ public class WalletController {
 
     // Local testing only: exposes every wallet. Protect or remove before deployment.
     @GetMapping
-    public List<WalletResponse> list(
+    public PageResponse list(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
@@ -44,9 +45,14 @@ public class WalletController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid page or size");
         }
 
-        return walletRepository.findPage(page, size)
+        List<WalletResponse> content = walletRepository.findPage(page, size)
                 .stream()
                 .map(WalletResponse::from)
                 .toList();
+
+        long totalElements = walletRepository.count();
+        long totalPages = (totalElements + size - 1) / size;
+
+        return new PageResponse(content, page, size, totalElements, totalPages);
     }
 }

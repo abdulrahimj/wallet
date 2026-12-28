@@ -40,4 +40,10 @@ public class WalletRepository {
                 .query(Wallet.class)
                 .list();
     }
+
+    public long count() {
+        return jdbcClient.sql("SELECT count(*) FROM wallet")
+                .query(Long.class)
+                .single();
+    }
 }
