@@ -25,6 +25,12 @@
 
     <p id="view-result"></p>
 
+    <h1>All wallets</h1>
+    <ul id="wallet-list"></ul>
+    <button id="prev-button" type="button">Previous</button>
+    <span id="page-info"></span>
+    <button id="next-button" type="button">Next</button>
+
     <script>
         const form = document.getElementById("create-form");
         const ownerInput = document.getElementById("owner-id");
@@ -66,6 +72,48 @@
                 viewResult.textContent = "Could not load the wallet. Check the ID.";
             }
         });
+
+        const walletList = document.getElementById("wallet-list");
+        const pageInfo = document.getElementById("page-info");
+        const prevButton = document.getElementById("prev-button");
+        const nextButton = document.getElementById("next-button");
+
+        let currentPage = 0;
+
+        async function loadPage() {
+            const response = await fetch("/api/wallets?page=" + currentPage + "&size=10");
+
+            if (!response.ok) {
+                pageInfo.textContent = "Could not load wallets";
+                return;
+            }
+
+            const data = await response.json();
+            walletList.replaceChildren();
+
+            for (const wallet of data.content) {
+                const item = document.createElement("li");
+                item.textContent = wallet.id + " | Balance: " + wallet.balance;
+                walletList.appendChild(item);
+            }
+
+            pageInfo.textContent = "Page " + (data.page + 1) + " of " + data.totalPages;
+
+            prevButton.disabled = data.page === 0;
+            nextButton.disabled = data.page + 1 >= data.totalPages;
+        }
+
+        nextButton.addEventListener("click", () => {
+            currentPage = currentPage + 1;
+            loadPage();
+        });
+
+        prevButton.addEventListener("click", () => {
+            currentPage = currentPage - 1;
+            loadPage();
+        });
+
+        loadPage();
     </script>
 </body>
 </html>
