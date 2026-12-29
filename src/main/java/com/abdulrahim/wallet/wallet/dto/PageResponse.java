@@ -8,4 +8,8 @@ public record PageResponse(
         int size,
         long totalElements,
         long totalPages) {
+
+    public static long calculateTotalPages(long totalElements, int size) {
+        return (totalElements + size - 1) / size;
+    }
 }
