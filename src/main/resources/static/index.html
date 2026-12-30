@@ -97,7 +97,11 @@
                 walletList.appendChild(item);
             }
 
-            pageInfo.textContent = "Page " + (data.page + 1) + " of " + data.totalPages;
+            if (data.totalElements === 0) {
+                pageInfo.textContent = "No Wallet Yet";
+            } else {
+                pageInfo.textContent = "Page " + (data.page + 1) + " of " + data.totalPages;
+            }
 
             prevButton.disabled = data.page === 0;
             nextButton.disabled = data.page + 1 >= data.totalPages;
