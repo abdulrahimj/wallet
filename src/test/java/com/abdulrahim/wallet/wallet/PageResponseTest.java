@@ -1,4 +1,4 @@
-package com.abdulrahim.wallet.walllet;
+package com.abdulrahim.wallet.wallet;
 
 import com.abdulrahim.wallet.wallet.dto.PageResponse;
 import org.junit.jupiter.api.Test;

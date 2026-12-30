@@ -1,4 +1,4 @@
-package com.abdulrahim.wallet.walllet;
+package com.abdulrahim.wallet.wallet;
 
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-public class WalletApTest {
+public class WalletApiTest {
 
     @Autowired
     MockMvcTester mvc;
@@ -32,5 +32,11 @@ public class WalletApTest {
         assertThat(mvc.post().uri("/api/wallets")
                 .contentType(MediaType.APPLICATION_JSON).content(body))
                 .hasStatus(HttpStatus.CONFLICT);
+    }
+
+    @Test
+    void rejectsAPageSizeAboveTheLimit() {
+        assertThat(mvc.get().uri("/api/wallets?page=0&size=101"))
+                .hasStatus(HttpStatus.BAD_REQUEST);
     }
 }
