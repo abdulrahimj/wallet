@@ -9,6 +9,10 @@ public enum TransferType {
 
     CASH_WITHDRAWAL(new FeeRule(
             new BigDecimal("0.01"), new BigDecimal("2"), new BigDecimal("30")
+    )),
+
+    MERCHANT_PAYMENT(new FeeRule(
+            new BigDecimal("0.0025"), new BigDecimal("0.50"), new BigDecimal("15")
     ));
 
     private final FeeRule feeRule;

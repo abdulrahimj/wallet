@@ -21,4 +21,18 @@ public class TransferTypeTest {
 
         assertThat(fee).isEqualByComparingTo("10");
     }
+
+    @Test
+    void usesTheMerchantPaymentRate() {
+        BigDecimal fee = TransferType.MERCHANT_PAYMENT.fee(new BigDecimal("1000"));
+
+        assertThat(fee).isEqualByComparingTo("2.50");
+    }
+
+    @Test
+    void chargesTheMerchantMinimum() {
+        BigDecimal fee = TransferType.MERCHANT_PAYMENT.fee(new BigDecimal("100"));
+
+        assertThat(fee).isEqualByComparingTo("0.50");
+    }
 }
