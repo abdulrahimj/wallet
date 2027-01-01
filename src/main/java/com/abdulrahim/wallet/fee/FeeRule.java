@@ -3,7 +3,7 @@ package com.abdulrahim.wallet.fee;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-public record FeeRule(BigDecimal rate, BigDecimal minimum, BigDecimal maximum) {
+public record FeeRule(BigDecimal rate, BigDecimal minimum, BigDecimal maximum) implements FeePolicy {
 
     public BigDecimal calculate(BigDecimal amount) {
         if (amount.signum() <= 0) {

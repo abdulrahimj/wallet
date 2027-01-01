@@ -15,13 +15,14 @@ public enum TransferType {
             new BigDecimal("0.0025"), new BigDecimal("0.50"), new BigDecimal("15")
     ));
 
-    private final FeeRule feeRule;
+    private final FeePolicy feeRule;
 
-    TransferType(FeeRule feeRule) {
+    TransferType(FeePolicy feeRule) {
         this.feeRule = feeRule;
     }
 
     public BigDecimal fee(BigDecimal amount) {
+
         return feeRule.calculate(amount);
     }
 }
